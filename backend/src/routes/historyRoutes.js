@@ -2,9 +2,9 @@ import express from "express";
 import Day from "../models/Day.js";
 import { calculateDay } from "../utils/calculate.js";
 import { isValidDateKey } from "../utils/time.js";
-
+import { requireAdmin } from "../middleware/auth.js";
 const router = express.Router();
-
+router.use(requireAdmin);
 router.get("/", async (req, res, next) => {
   try {
     const days = await Day.find({ "swipes.0": { $exists: true } })

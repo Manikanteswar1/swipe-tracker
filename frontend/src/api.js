@@ -1,20 +1,29 @@
-const API_URL = import.meta.env.VITE_API_URL || "";
+const API_URL = (
+  import.meta.env.VITE_API_URL || ""
+).replace(/\/$/, "");
 
 async function request(url, options = {}) {
   const res = await fetch(`${API_URL}${url}`, {
+    credentials: "include",
+
     headers: {
       "Content-Type": "application/json",
       ...(options.headers || {}),
     },
+
     ...options,
   });
 
   const data = await res.json().catch(() => ({}));
 
   if (!res.ok) {
-    const error = new Error(data.message || "Request failed");
+    const error = new Error(
+      data.message || "Request failed"
+    );
+
     error.status = res.status;
     error.code = data.code;
+
     throw error;
   }
 
@@ -22,9 +31,28 @@ async function request(url, options = {}) {
 }
 
 export const api = {
-  config: () => request("/api/swipe/config"),
+  login: (email, password) =>
+    request("/api/auth/login", {
+      method: "POST",
+      body: JSON.stringify({
+        email,
+        password,
+      }),
+    }),
 
-  today: () => request("/api/swipe/today"),
+  logout: () =>
+    request("/api/auth/logout", {
+      method: "POST",
+    }),
+
+  checkAuth: () =>
+    request("/api/auth/me"),
+
+  config: () =>
+    request("/api/swipe/config"),
+
+  today: () =>
+    request("/api/swipe/today"),
 
   swipeIn: () =>
     request("/api/swipe/in", {
@@ -34,7 +62,9 @@ export const api = {
   swipeOut: (confirmShort = false) =>
     request("/api/swipe/out", {
       method: "POST",
-      body: JSON.stringify({ confirmShort }),
+      body: JSON.stringify({
+        confirmShort,
+      }),
     }),
 
   endDay: () =>
@@ -42,14 +72,18 @@ export const api = {
       method: "POST",
     }),
 
-  history: () => request("/api/history"),
+  history: () =>
+    request("/api/history"),
 
-  day: (date) => request(`/api/history/${date}`),
+  day: (date) =>
+    request(`/api/history/${date}`),
 
   edit: (id, timestamp) =>
     request(`/api/swipe/${id}`, {
       method: "PUT",
-      body: JSON.stringify({ timestamp }),
+      body: JSON.stringify({
+        timestamp,
+      }),
     }),
 
   remove: (id) =>

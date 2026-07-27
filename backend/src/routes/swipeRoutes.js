@@ -3,9 +3,9 @@ import Day from "../models/Day.js";
 import { LIMITS } from "../config.js";
 import { calculateDay } from "../utils/calculate.js";
 import { getKolkataDateKey } from "../utils/time.js";
-
+import { requireAdmin } from "../middleware/auth.js";
 const router = express.Router();
-
+router.use(requireAdmin);
 async function getOrCreateToday() {
   const date = getKolkataDateKey();
   let day = await Day.findOne({ date });
