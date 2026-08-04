@@ -1,4 +1,5 @@
 import { LIMITS } from "../config.js";
+import { getKolkataDateKey } from "./time.js";
 
 export function calculateDay(day) {
   const swipes = [...(day?.swipes || [])]
@@ -28,13 +29,21 @@ export function calculateDay(day) {
         ? "A previous OUT → IN gap exceeded the allowed window."
         : null;
 
-      if (!excluded && previousOut) {
+      const currentDayKey = day.date;
+      const sameCalendarDay =
+        previousOut &&
+        getKolkataDateKey(previousOut.timestamp) === currentDayKey &&
+        getKolkataDateKey(swipe.timestamp) === currentDayKey;
+
+      if (!excluded && previousOut && sameCalendarDay) {
         const gap = swipe.timestamp - previousOut.timestamp;
         if (gap > LIMITS.nextInWindowMs) {
           exclusionStarted = true;
           excluded = true;
           exclusionReason = "Previous OUT → IN gap exceeded 3h30m.";
         }
+      } else if (previousOut && !sameCalendarDay) {
+        previousOut = null;
       }
 
       openSession = {
