@@ -7,5 +7,5 @@ const fastTimers =
 export const LIMITS = {
   fastTimers,
   minimumSessionMs: fastTimers ? 40 * 1000 : 40 * 60 * 1000,
-  nextInWindowMs: fastTimers ? 3.5 * 60 * 1000 : 3.5 * 60 * 60 * 1000,
+  nextInWindowMs: fastTimers ? 6.0 * 60 * 1000 : 6.0 * 60 * 60 * 1000,
 };
