@@ -87,14 +87,14 @@ export default function Today() {
       ? "Minimum 40 minutes not completed"
       : elapsed < config.nextInWindowMs
       ? "40 minutes completed"
-      : "3.5 hours completed";
+      : "6 hours completed";
 
   const lastSwipe = data.state.lastSwipe;
-  const deadlineMs = data.state.nextInDeadline
-    ? new Date(data.state.nextInDeadline).getTime()
-    : null;
-  const remaining = deadlineMs ? deadlineMs - now : null;
-  const expired = remaining != null && remaining < 0;
+  // const deadlineMs = data.state.nextInDeadline
+  //   ? new Date(data.state.nextInDeadline).getTime()
+  //   : null;
+  // const remaining = deadlineMs ? deadlineMs - now : null;
+  // const expired = remaining != null && remaining < 0;
 
   async function endDay() {
   const confirmed = window.confirm(
@@ -232,7 +232,7 @@ export default function Today() {
             </div>
           </div>
 
-          {expired || data.state.exclusionStarted ? (
+          {data.state.exclusionStarted ? (
             <>
               <p className="mt-5 font-mono text-4xl font-black text-rose-600">00:00:00</p>
               <p className="mt-2 font-black text-rose-600">OUT TIME EXPIRED FOR THIS DAY</p>
@@ -243,7 +243,7 @@ export default function Today() {
           ) : (
             <>
               <p className="mt-5 font-mono text-4xl font-black text-emerald-600">
-                {clock(remaining)}
+                {/* {clock(remaining)} */}
               </p>
               <p className="mt-2 font-bold text-emerald-600">Next Swipe IN window active</p>
             </>
